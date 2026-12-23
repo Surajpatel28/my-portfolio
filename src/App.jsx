@@ -1,18 +1,36 @@
-import React, { useMemo, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { LuSparkles } from 'react-icons/lu';
+import React, { useEffect, useMemo, useState } from 'react';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { LuGithub, LuLinkedin, LuMail } from 'react-icons/lu';
 import { BsTwitterX } from 'react-icons/bs';
 import { SOCIAL_LINKS, PERSONAL_INFO } from './constants/socialLinks';
+import Nav from './components/Nav';
+import ExperiencePage from './components/ExperiencePage';
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+];
+
+// Pages live in the URL hash so they can be linked to and the back button works.
+const pageFromHash = () => {
+  const id = window.location.hash.slice(1);
+  return NAV_ITEMS.some((item) => item.id === id) ? id : 'home';
+};
 
 const App = () => {
-  const [currentPage, setCurrentPage] = useState('home');
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    mass: 0.25,
-  });
+  const [currentPage, setCurrentPage] = useState(pageFromHash);
+
+  useEffect(() => {
+    const syncPage = () => setCurrentPage(pageFromHash());
+    window.addEventListener('hashchange', syncPage);
+    return () => window.removeEventListener('hashchange', syncPage);
+  }, []);
+
+  useEffect(() => {
+    const { label } = NAV_ITEMS.find((item) => item.id === currentPage);
+    document.title = currentPage === 'home' ? 'Suraj Patel - Portfolio' : `${label} - Suraj Patel`;
+  }, [currentPage]);
 
   const projects = [
     {
@@ -25,77 +43,54 @@ const App = () => {
       demoLink: null,
     },
     {
-      title: 'Fake News Detector',
-      year: '2025',
+      title: 'Resume Architect AI',
+      year: '2026',
       description:
-        'NLP pipeline that classifies misinformation in articles with robust preprocessing and model evaluation.',
-      tech: ['Python', 'scikit-learn', 'NLP'],
-      githubLink: `${SOCIAL_LINKS.github}/Fake_News_Detector`,
-      demoLink: `${SOCIAL_LINKS.github}/Fake_News_Detector#readme`,
+        'Compares a resume with a job description, finds skill gaps, and rewrites it in a LaTeX editor with live PDF preview.',
+      tech: ['Python', 'FastAPI', 'LangChain', 'Next.js', 'Docker'],
+      githubLink: `${SOCIAL_LINKS.github}/Resume-Review-Agent`,
+      demoLink: null,
     },
     {
-      title: 'Heart Disease Prediction',
-      year: '2025',
+      title: 'Video Summarization',
+      year: '2026',
       description:
-        'Healthcare ML workflow that estimates heart disease risk from patient records and validated metrics.',
-      tech: ['Python', 'scikit-learn'],
-      githubLink: `${SOCIAL_LINKS.github}/Heart_Disease_Prediction`,
-      demoLink: `${SOCIAL_LINKS.github}/Heart_Disease_Prediction#readme`,
+        'Turns YouTube links or uploaded videos into short summaries, choosing a different strategy for short, medium and long videos.',
+      tech: ['Python', 'Whisper', 'Qwen', 'llama.cpp', 'Streamlit'],
+      githubLink: `${SOCIAL_LINKS.github}/Video-Summarization`,
+      demoLink: null,
     },
     {
       title: 'Sentiment Analysis Financial News',
       year: '2024',
       description:
-        'Comparative sentiment analysis using TF-IDF + Logistic Regression, Bi-LSTM, and fine-tuned BERT.',
+        'Compares TF-IDF with Logistic Regression, Bi-LSTM, and fine-tuned BERT on 4,845 financial news headlines.',
       tech: ['Python', 'PyTorch', 'BERT', 'LSTM', 'Transformers', 'Streamlit'],
       githubLink: `${SOCIAL_LINKS.github}/Sentiment-Analysis-Financial-News`,
       demoLink: 'https://sentiment-analysis-financial-news-by-suraj.streamlit.app/',
     },
   ];
 
+  const experience = [
+    {
+      role: 'Data Science Intern',
+      company: 'Bajaj Finserv Health Limited',
+      location: 'Pune, India',
+      period: 'Jul 2026 - Present',
+      highlights: [
+        'Built a forgery detection API for healthcare invoices and prescriptions.',
+        'Deployed a pipeline that spots synthetic documents in claims.',
+        'Added checks for AI-generated files.',
+      ],
+      tech: ['Python', 'FastAPI', 'OpenCV', 'YOLO', 'DINOv2'],
+    },
+  ];
+
   const pageVariants = {
-    initial: { opacity: 0, y: 12 },
-    animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: -12 },
+    initial: { opacity: 0, y: 18, scale: 0.97, filter: 'blur(14px)' },
+    animate: { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', transition: { duration: 0.4, ease: 'easeOut' } },
+    exit: { opacity: 0, y: -10, scale: 1.02, filter: 'blur(14px)', transition: { duration: 0.2, ease: 'easeIn' } },
   };
-
-  const Nav = () => (
-    <nav className="fixed left-0 right-0 top-4 z-50 px-4 sm:px-8 2xl:top-6 2xl:px-12">
-      <div className="mx-auto w-full max-w-4xl 2xl:max-w-6xl">
-        <motion.div className="nav-crazy-shell" whileHover={{ y: -1 }} transition={{ duration: 0.2 }}>
-          <motion.div
-            className="absolute bottom-0 left-0 right-0 h-[4px] origin-left rounded-full bg-[var(--accent)]/70"
-            style={{ scaleX: smoothProgress }}
-          />
-
-          <div className="absolute -left-3 top-1/2 hidden -translate-y-1/2 text-[var(--accent)]/70 sm:block">
-            <LuSparkles size={18} />
-          </div>
-          <div className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-[var(--accent)]/70 sm:block">
-            <LuSparkles size={18} />
-          </div>
-
-          <div className="relative flex items-center justify-center gap-4 p-3 sm:gap-6 sm:p-4 2xl:gap-9 2xl:p-5">
-            <button
-              onClick={() => setCurrentPage('home')}
-              className={`nav-crazy-item ${currentPage === 'home' ? 'active' : ''}`}
-            >
-              {currentPage === 'home' && <motion.span layoutId="navActive" className="nav-active-bg" />}
-              <span className="relative z-10 inline-flex items-center gap-2">Home</span>
-            </button>
-
-            <button
-              onClick={() => setCurrentPage('projects')}
-              className={`nav-crazy-item ${currentPage === 'projects' ? 'active' : ''}`}
-            >
-              {currentPage === 'projects' && <motion.span layoutId="navActive" className="nav-active-bg" />}
-              <span className="relative z-10 inline-flex items-center gap-2">Projects</span>
-            </button>
-          </div>
-        </motion.div>
-      </div>
-    </nav>
-  );
 
   const HomePage = () => {
     const [firstName, ...rest] = PERSONAL_INFO.name.split(' ');
@@ -151,7 +146,7 @@ const App = () => {
             </div>
 
             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[var(--text-soft)] 2xl:max-w-3xl 2xl:text-xl">
-              I build practical AI and ML products with clean interfaces and reliable backend systems, turning complex model workflows into experiences people can actually use. Current focus: building LLM features with retrieval, evaluation, and product-ready UX that prioritize clarity and speed.
+              I build practical AI and ML products and take them from model to production, with reliable backend systems and clean interfaces. Currently working as a Data Science Intern on computer vision for document fraud detection, while also building LLM applications with retrieval and evaluation.
             </p>
 
             <div className="waveform-wrap" aria-hidden="true">
@@ -180,12 +175,12 @@ const App = () => {
             </div>
 
             <div className="flex flex-wrap justify-center gap-3">
-              <button
-                onClick={() => setCurrentPage('projects')}
+              <a
+                href="#projects"
                 className="rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-medium text-white transition hover:opacity-90 2xl:px-8 2xl:py-4 2xl:text-base"
               >
                 View Projects
-              </button>
+              </a>
               <a
                 href={SOCIAL_LINKS.resume}
                 target="_blank"
@@ -281,7 +276,7 @@ const App = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.06 }}
         >
-          Selected work in legal AI, NLP, and healthcare prediction.
+          Selected work in LLM applications, retrieval, speech, and NLP.
         </motion.p>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 2xl:mt-12 2xl:gap-8">
@@ -294,21 +289,18 @@ const App = () => {
   );
 
   return (
-    <div className="min-h-screen antialiased">
-      <Nav />
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentPage}
-          variants={pageVariants}
-          initial="initial"
-          animate="animate"
-          exit="exit"
-          transition={{ duration: 0.3 }}
-        >
-          {currentPage === 'home' ? <HomePage /> : <ProjectsPage />}
-        </motion.div>
-      </AnimatePresence>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen overflow-x-clip antialiased">
+        <Nav items={NAV_ITEMS} activeId={currentPage} />
+        <AnimatePresence exitBeforeEnter onExitComplete={() => window.scrollTo({ top: 0, behavior: 'instant' })}>
+          <motion.div key={currentPage} variants={pageVariants} initial="initial" animate="animate" exit="exit">
+            {currentPage === 'home' && <HomePage />}
+            {currentPage === 'experience' && <ExperiencePage experience={experience} />}
+            {currentPage === 'projects' && <ProjectsPage />}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   );
 };
 
