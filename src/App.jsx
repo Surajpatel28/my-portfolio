@@ -53,6 +53,21 @@ const App = () => {
     },
   ];
 
+  const experience = [
+    {
+      role: 'Data Science Intern',
+      company: 'Bajaj Finserv Health Limited',
+      location: 'Pune, India',
+      period: 'Jul 2026 - Present',
+      highlights: [
+        'Built and deployed a production forgery detection API that locates key fields in healthcare invoices and prescriptions and flags overwritten values.',
+        'Developed and deployed a synthetic document detection pipeline for healthcare claims using vision transformer features.',
+        'Implemented checks that identify AI-generated documents submitted with claims.',
+      ],
+      tech: ['Python', 'FastAPI', 'OpenCV', 'YOLO', 'DINOv2', 'LoRA'],
+    },
+  ];
+
   const pageVariants = {
     initial: { opacity: 0, y: 12 },
     animate: { opacity: 1, y: 0 },
@@ -219,10 +234,57 @@ const App = () => {
               </a>
             </div>
           </motion.section>
+
+          <motion.section
+            className="mx-auto mt-16 max-w-5xl sm:mt-20 2xl:mt-28 2xl:max-w-6xl"
+            aria-labelledby="experience-heading"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+          >
+            <h2
+              id="experience-heading"
+              className="font-display text-3xl text-[var(--text-main)] sm:text-4xl 2xl:text-5xl"
+            >
+              Experience
+            </h2>
+
+            <div className="mt-6 space-y-6 2xl:mt-8 2xl:space-y-8">
+              {experience.map((job) => (
+                <ExperienceCard key={`${job.company}-${job.period}`} job={job} />
+              ))}
+            </div>
+          </motion.section>
         </div>
       </main>
     );
   };
+
+  const ExperienceCard = ({ job }) => (
+    <article className="card">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+        <h3 className="text-2xl font-semibold text-[var(--text-main)] 2xl:text-3xl">{job.role}</h3>
+        <p className="shrink-0 text-sm text-[var(--text-soft)] 2xl:text-base">{job.period}</p>
+      </div>
+      <p className="mt-1 text-[var(--text-soft)] 2xl:text-lg">
+        <span className="font-medium text-[var(--accent)]">{job.company}</span>, {job.location}
+      </p>
+
+      <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-[var(--text-soft)] marker:text-[var(--accent)] 2xl:text-lg">
+        {job.highlights.map((highlight) => (
+          <li key={highlight}>{highlight}</li>
+        ))}
+      </ul>
+
+      <div className="mt-5 flex flex-wrap gap-2">
+        {job.tech.map((tech) => (
+          <span key={tech} className="chip">
+            {tech}
+          </span>
+        ))}
+      </div>
+    </article>
+  );
 
   const ProjectCard = ({ project }) => {
     return (
