@@ -5,6 +5,7 @@ import { BsTwitterX } from 'react-icons/bs';
 import { SOCIAL_LINKS, PERSONAL_INFO } from './constants/socialLinks';
 import Nav from './components/Nav';
 import ExperiencePage from './components/ExperiencePage';
+import ProjectsPage from './components/ProjectsPage';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -34,38 +35,42 @@ const App = () => {
 
   const projects = [
     {
+      id: 'legal',
       title: 'LegalQuery',
       year: '2026',
       description:
-        "AI legal assistant with semantic retrieval and grounded answers for India's Bharatiya Nyaya Sanhita (BNS).",
-      tech: ['Python', 'LangChain', 'Groq API', 'Qdrant Cloud', 'Streamlit'],
+        "Answers questions about India's criminal code (BNS) using retrieval over the law itself.",
+      tech: ['Python', 'LangChain', 'Groq', 'Qdrant', 'Streamlit'],
       githubLink: `${SOCIAL_LINKS.github}/Legal-Query`,
       demoLink: null,
     },
     {
+      id: 'resume',
       title: 'Resume Architect AI',
       year: '2026',
       description:
-        'Compares a resume with a job description, finds skill gaps, and rewrites it in a LaTeX editor with live PDF preview.',
+        'Finds skill gaps between a resume and a job post, then helps rewrite it in a live LaTeX editor.',
       tech: ['Python', 'FastAPI', 'LangChain', 'Next.js', 'Docker'],
       githubLink: `${SOCIAL_LINKS.github}/Resume-Review-Agent`,
       demoLink: null,
     },
     {
+      id: 'video',
       title: 'Video Summarization',
       year: '2026',
       description:
-        'Turns YouTube links or uploaded videos into short summaries, choosing a different strategy for short, medium and long videos.',
+        'Turns YouTube links or uploads into short summaries, adapting its method to the video length.',
       tech: ['Python', 'Whisper', 'Qwen', 'llama.cpp', 'Streamlit'],
       githubLink: `${SOCIAL_LINKS.github}/Video-Summarization`,
       demoLink: null,
     },
     {
-      title: 'Sentiment Analysis Financial News',
+      id: 'sentiment',
+      title: 'Financial News Sentiment',
       year: '2024',
       description:
-        'Compares TF-IDF with Logistic Regression, Bi-LSTM, and fine-tuned BERT on 4,845 financial news headlines.',
-      tech: ['Python', 'PyTorch', 'BERT', 'LSTM', 'Transformers', 'Streamlit'],
+        'Compares classic ML, Bi-LSTM and fine-tuned BERT on 4,845 financial headlines.',
+      tech: ['Python', 'PyTorch', 'Transformers', 'Streamlit'],
       githubLink: `${SOCIAL_LINKS.github}/Sentiment-Analysis-Financial-News`,
       demoLink: 'https://sentiment-analysis-financial-news-by-suraj.streamlit.app/',
     },
@@ -219,75 +224,6 @@ const App = () => {
     );
   };
 
-  const ProjectCard = ({ project }) => {
-    return (
-      <article className="card">
-        <p className="text-sm text-[var(--text-soft)] 2xl:text-base">{project.year}</p>
-        <h3 className="mt-2 text-2xl font-semibold text-[var(--text-main)] 2xl:mt-3 2xl:text-3xl">{project.title}</h3>
-        <p className="mt-3 leading-relaxed text-[var(--text-soft)] 2xl:mt-4 2xl:text-lg">{project.description}</p>
-
-        <div className="mt-5 flex flex-wrap gap-2">
-          {project.tech.map((tech) => (
-            <span key={tech} className="chip">
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-3 2xl:mt-7 2xl:gap-4">
-          <a
-            href={project.githubLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-[var(--line)] px-4 py-2 text-sm text-[var(--text-main)] transition hover:border-[var(--accent)] 2xl:px-5 2xl:py-3 2xl:text-base"
-          >
-            Source
-          </a>
-          {project.demoLink && (
-            <a
-              href={project.demoLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm text-white transition hover:opacity-90 2xl:px-5 2xl:py-3 2xl:text-base"
-            >
-              Demo
-            </a>
-          )}
-        </div>
-      </article>
-    );
-  };
-
-  const ProjectsPage = () => (
-    <main className="px-4 pb-16 pt-28 sm:px-8 sm:pt-32 2xl:pb-24 2xl:pt-40">
-      <div className="mx-auto max-w-6xl 2xl:max-w-[92rem]">
-        <motion.h1
-          className="font-display text-4xl text-[var(--text-main)] sm:text-5xl 2xl:text-6xl"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-        >
-          Projects
-        </motion.h1>
-
-        <motion.p
-          className="mt-4 max-w-3xl text-[var(--text-soft)] 2xl:mt-5 2xl:max-w-4xl 2xl:text-lg"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.06 }}
-        >
-          Selected work in LLM applications, retrieval, speech, and NLP.
-        </motion.p>
-
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 2xl:mt-12 2xl:gap-8">
-          {projects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
-      </div>
-    </main>
-  );
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen overflow-x-clip antialiased">
@@ -296,7 +232,7 @@ const App = () => {
           <motion.div key={currentPage} variants={pageVariants} initial="initial" animate="animate" exit="exit">
             {currentPage === 'home' && <HomePage />}
             {currentPage === 'experience' && <ExperiencePage experience={experience} />}
-            {currentPage === 'projects' && <ProjectsPage />}
+            {currentPage === 'projects' && <ProjectsPage projects={projects} />}
           </motion.div>
         </AnimatePresence>
       </div>
