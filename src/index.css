@@ -14,6 +14,7 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -167,19 +168,66 @@
     border-radius: 2px 2px 0 0;
   }
 
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 12px 30px -24px rgba(15, 23, 42, 0.35);
+  .demo-stage {
+    @apply relative overflow-hidden rounded-[1.7rem] p-6 sm:p-9;
+    transition: background-color 0.35s ease;
   }
 
-  .chip {
-    @apply rounded-full px-3 py-1 text-xs;
-    border: 1px solid var(--line);
-    background: #faf7f2;
-    color: var(--text-soft);
+  .demo-headline {
+    @apply font-display text-[1.6rem] font-medium leading-[1.15] sm:text-4xl sm:leading-[1.1] lg:text-[2.6rem];
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .demo-pill {
+    @apply rounded-full px-4 py-2 text-sm font-semibold transition-colors;
+  }
+
+  .demo-choice {
+    @apply w-full rounded-xl px-2 py-3 text-sm font-semibold transition-colors sm:text-base;
+  }
+
+  .demo-stage button:focus-visible,
+  .demo-stage input:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .demo-sheet {
+    @apply -mb-6 rounded-t-lg bg-white px-6 pb-5 pt-5 sm:-mb-9 sm:px-8 sm:pb-7;
+  }
+
+  .demo-range {
+    @apply block h-8 w-full cursor-pointer appearance-none bg-transparent;
+  }
+
+  .demo-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffffff var(--fill), rgba(255, 255, 255, 0.3) var(--fill));
+  }
+
+  .demo-range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffffff var(--fill), rgba(255, 255, 255, 0.3) var(--fill));
+  }
+
+  .demo-range::-webkit-slider-thumb {
+    @apply appearance-none;
+    width: 28px;
+    height: 28px;
+    margin-top: -11px;
+    border-radius: 999px;
+    background: #ffffff;
+  }
+
+  .demo-range::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 999px;
+    background: #ffffff;
   }
 
   .social-link {
@@ -226,16 +274,6 @@
     .nav-crazy-item {
       padding: 0.95rem 2.1rem;
       font-size: 1rem;
-    }
-
-    .card {
-      border-radius: 1.2rem;
-      padding: 2rem;
-    }
-
-    .chip {
-      padding: 0.34rem 0.95rem;
-      font-size: 0.82rem;
     }
   }
 }
