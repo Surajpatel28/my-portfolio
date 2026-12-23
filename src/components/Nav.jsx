@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
-import { LuSparkles } from 'react-icons/lu';
 
 const LEAD_SPRING = { type: 'spring', stiffness: 380, damping: 32 };
 const TAIL_SPRING = { type: 'spring', stiffness: 130, damping: 20 };
@@ -92,13 +91,6 @@ const Nav = ({ items, activeId }) => {
     <nav className="fixed left-0 right-0 top-4 z-50 px-4 sm:px-8 2xl:top-6 2xl:px-12">
       <div className="mx-auto w-full max-w-4xl 2xl:max-w-6xl">
         <motion.div className="nav-crazy-shell" whileHover={{ y: -1 }} transition={{ duration: 0.2 }}>
-          <div className="absolute left-6 top-1/2 hidden -translate-y-1/2 text-[var(--accent)] opacity-70 sm:block">
-            <LuSparkles size={18} />
-          </div>
-          <div className="absolute right-6 top-1/2 hidden -translate-y-1/2 text-[var(--accent)] opacity-70 sm:block">
-            <LuSparkles size={18} />
-          </div>
-
           <div className="flex justify-center p-3 sm:p-4 2xl:p-5">
             <div className="relative flex items-center gap-1 sm:gap-6 2xl:gap-9">
               <LiquidHighlight activeId={activeId} itemRefs={itemRefs} />
